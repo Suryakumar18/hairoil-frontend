@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 /* ─────────────────────────────────────────────────────────────
    FLOATING DUST PARTICLE
 ───────────────────────────────────────────────────────────── */
-const Particle = ({ x, y, size, duration, delay }) => (
+const Particle = ({ x, y, size, duration, delay }: { x: number; y: number; size: number; duration: number; delay: number }) => (
   <motion.div
     className="absolute rounded-full pointer-events-none"
     style={{
@@ -39,7 +39,7 @@ const HerbStrip = () => (
 /* ─────────────────────────────────────────────────────────────
    ROTATING MANDALA
 ───────────────────────────────────────────────────────────── */
-const MandalaRing = ({ size, opacity, clockwise, petals = 12, stroke = "rgba(212,175,55,0.5)" }) => {
+const MandalaRing = ({ size, opacity, clockwise, petals = 12, stroke = "rgba(212,175,55,0.5)" }: { size: number; opacity: number; clockwise: boolean; petals?: number; stroke?: string }) => {
   const angles = Array.from({ length: petals }, (_, i) => (360 / petals) * i);
   return (
     <motion.svg width={size} height={size} viewBox="0 0 200 200"

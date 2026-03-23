@@ -100,7 +100,7 @@ export default function FAQ() {
   const dbItems = raw.items as { question: string; answer: string }[] | undefined;
   const FAQS = (dbItems && dbItems.length > 0) ? dbItems : STATIC_FAQS;
   const faqTitle = (raw.title as string) || 'Frequently Asked Questions';
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section className="relative w-full py-24 overflow-hidden" style={{ background: isDark ? "#000000" : "#ffffff" }}>
