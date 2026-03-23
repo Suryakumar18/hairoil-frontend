@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════
+   CSS VARIABLES — DARK (default)
+══════════════════════════════════════════ */
+:root {
+  --background: #0f0b07;
+  --foreground: #e9cb93;
+  --gold-100: #f6dfa9;
+  --gold-200: #dfbe79;
+  --gold-300: #b48745;
+  --gold-400: #7a5424;
+  --gold-500: #3d270f;
+  --nav-bg: #000000;
+  --card-bg: radial-gradient(circle at top, #1d1712 0%, #090705 70%);
+  --card-border: rgba(224, 183, 108, 0.22);
+
+  --auth-card-bg: #0f0b07;
+  --auth-card-border: rgba(212, 175, 55, 0.18);
+  --auth-input-bg: rgba(255,255,255,0.04);
+  --auth-input-border: rgba(212, 175, 55, 0.18);
+  --auth-input-focus: rgba(212, 175, 55, 0.4);
+  --auth-input-color: #e9cb93;
+  --auth-placeholder: rgba(212, 175, 55, 0.3);
+  --auth-label-color: rgba(212, 175, 55, 0.6);
+  --auth-btn-bg: linear-gradient(135deg, #dfa818 0%, #b06808 100%);
+  --auth-btn-color: #050300;
+  --auth-link-color: #d4af37;
+  --auth-title-color: #e9cb93;
+  --auth-subtitle-color: rgba(212, 175, 55, 0.55);
+  --auth-bg: #0f0b07;
+  --admin-input-bg: rgba(255,255,255,0.05);
+  --admin-input-border: rgba(212,175,55,0.2);
+  --admin-btn-bg: linear-gradient(135deg, #dfa818 0%, #b06808 100%);
+  --admin-btn-color: #050300;
+}
+
+/* ══════════════════════════════════════════
+   CSS VARIABLES — LIGHT
+══════════════════════════════════════════ */
+.light-theme {
+  --background: #ffffff;
+  --foreground: #111111;
+  --gold-100: #5c3a0a;
+  --gold-200: #7a5010;
+  --gold-300: #b48745;
+  --gold-400: #c9a227;
+  --gold-500: #f0e0b0;
+  --nav-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.08);
+
+  --auth-card-bg: #ffffff;
+  --auth-card-border: rgba(0, 0, 0, 0.1);
+  --auth-input-bg: #f5f5f5;
+  --auth-input-border: rgba(0, 0, 0, 0.15);
+  --auth-input-focus: rgba(180, 135, 69, 0.5);
+  --auth-input-color: #111111;
+  --auth-placeholder: rgba(0, 0, 0, 0.35);
+  --auth-label-color: rgba(0, 0, 0, 0.6);
+  --auth-btn-bg: linear-gradient(135deg, #b48745 0%, #7a5424 100%);
+  --auth-btn-color: #ffffff;
+  --auth-link-color: #7a5010;
+  --auth-title-color: #111111;
+  --auth-subtitle-color: rgba(0, 0, 0, 0.5);
+  --auth-bg: #f5f5f5;
+  --admin-input-bg: #f5f5f5;
+  --admin-input-border: rgba(0, 0, 0, 0.15);
+  --admin-btn-bg: linear-gradient(135deg, #b48745 0%, #7a5424 100%);
+  --admin-btn-color: #ffffff;
+}
+
+/* ══════════════════════════════════════════
+   THEME
+══════════════════════════════════════════ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+/* ══════════════════════════════════════════
+   BODY
+══════════════════════════════════════════ */
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 25% 20%, #2d1d0d 0%, transparent 42%),
+              radial-gradient(circle at 75% 82%, #1f150a 0%, transparent 40%),
+              #080705;
+  color: var(--foreground);
+  font-family: var(--font-body), serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.light-theme body {
+  background: #ffffff !important;
+  color: #111111;
+}
+
+/* ══════════════════════════════════════════
+   LIGHT THEME — FULL SITE OVERRIDES
+══════════════════════════════════════════ */
+
+/* All sections transparent so body white shows */
+.light-theme section,
+.light-theme main {
+  background: transparent !important;
+}
+
+/* ── Dark bg Tailwind classes → white / light grey ── */
+.light-theme .bg-black,
+.light-theme .bg-\[\#000000\],
+.light-theme .bg-\[\#050505\],
+.light-theme .bg-\[\#030303\],
+.light-theme .bg-\[\#050402\],
+.light-theme .bg-\[\#080705\],
+.light-theme .bg-\[\#0f0b07\],
+.light-theme .bg-\[\#0a0806\],
+.light-theme .bg-\[\#0a0a0a\] {
+  background-color: #ffffff !important;
+}
+
+.light-theme .bg-\[\#0c0c0c\] {
+  background-color: #f5f5f5 !important;
+}
+
+.light-theme .bg-\[\#111111\] {
+  background-color: #eeeeee !important;
+}
+
+.light-theme .bg-\[\#1a1a1a\] {
+  background-color: #e8e8e8 !important;
+}
+
+/* ── Text colour overrides ── */
+.light-theme .text-white {
+  color: #111111 !important;
+}
+
+.light-theme .text-gray-200 {
+  color: #333333 !important;
+}
+
+.light-theme .text-gray-300 {
+  color: #444444 !important;
+}
+
+.light-theme .text-gray-400 {
+  color: #666666 !important;
+}
+
+.light-theme .text-\[\#d4af37\] {
+  color: #7a5010 !important;
+}
+
+/* ── Border overrides ── */
+.light-theme .border-white\/5 {
+  border-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+.light-theme .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .border-\[\#1a1a1a\] {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .hover\:border-\[\#d4af37\]\/30:hover {
+  border-color: rgba(180, 135, 69, 0.4) !important;
+}
+
+.light-theme .hover\:border-\[\#d4af37\]\/40:hover {
+  border-color: rgba(180, 135, 69, 0.5) !important;
+}
+
+/* ── Hover bg overrides ── */
+.light-theme .hover\:bg-\[\#111111\]:hover {
+  background-color: #f0f0f0 !important;
+}
+
+/* ── Group-hover text ── */
+.light-theme .group:hover .group-hover\:text-\[\#f6eaac\] {
+  color: #5c3a0a !important;
+}
+
+/* ── Ornate / dark cards ── */
+.light-theme .ornate-card {
+  background: #ffffff !important;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06), inset 0 0 0 1px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ── Hide dark ambient glows ── */
+.light-theme [style*="radial-gradient(circle, rgba(212,175,55,0.04)"],
+.light-theme [style*="radial-gradient(circle, rgba(180,120,20,0.05)"],
+.light-theme [style*="radial-gradient(ellipse, rgba(160,108,5"] {
+  opacity: 0 !important;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), serif;
+}
+
+/* ══════════════════════════════════════════
+   ORNATE CARD (dark default)
+══════════════════════════════════════════ */
+.ornate-card {
+  background: var(--card-bg);
+  box-shadow: inset 0 0 0 1px var(--card-border);
+  transition: background 0.3s ease;
+}
+
+/* ══════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════ */
+.glow-ring { animation: ringGlow 3.8s ease-in-out infinite; }
+.bottle-float { animation: bottleFloat 4.8s ease-in-out infinite; }
+.fade-rise {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeRise 0.65s ease forwards;
+}
+
+@keyframes ringGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(235,198,123,0.48), inset 0 0 15px rgba(235,198,123,0.2); }
+  50%       { box-shadow: 0 0 38px rgba(235,198,123,0.78), inset 0 0 20px rgba(235,198,123,0.32); }
+}
+@keyframes bottleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes fadeRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   AUTH PAGES
+══════════════════════════════════════════ */
+.auth-page    { background: var(--auth-bg); }
+.auth-card    { background: var(--auth-card-bg); border: 1px solid var(--auth-card-border); border-radius: 1.25rem; padding: 2.5rem; box-shadow: 0 24px 64px rgba(0,0,0,0.25); transition: background 0.3s ease, border-color 0.3s ease; }
+.auth-title   { color: var(--auth-title-color); }
+.auth-subtitle{ color: var(--auth-subtitle-color); }
+.auth-label   { color: var(--auth-label-color); }
+
+.auth-input {
+  background: var(--auth-input-bg);
+  border: 1px solid var(--auth-input-border);
+  color: var(--auth-input-color);
+  border-radius: 0.625rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: var(--font-body), serif;
+  width: 100%;
+}
+.auth-input::placeholder { color: var(--auth-placeholder); }
+.auth-input:focus { border-color: var(--auth-input-focus); box-shadow: 0 0 0 3px rgba(212,175,55,0.08); }
+
+.auth-btn {
+  background: var(--auth-btn-bg);
+  color: var(--auth-btn-color);
+  border: none;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  font-family: var(--font-display), serif;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+.auth-btn:hover:not(:disabled) { opacity: 0.9; }
+.auth-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.auth-link { color: var(--auth-link-color); text-decoration: none; transition: opacity 0.2s ease; }
+.auth-link:hover { opacity: 0.75; text-decoration: underline; }
+
+/* ══════════════════════════════════════════
+   ADMIN STYLES  (always white bg)
+══════════════════════════════════════════ */
+.admin-input {
+  background: var(--admin-input-bg);
+  border: 1px solid var(--admin-input-border);
+  color: #374151;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  font-family: var(--font-body), serif;
+}
+.admin-input:focus { border-color: rgba(212,175,55,0.5); }
+
+.admin-btn-primary {
+  background: var(--admin-btn-bg);
+  color: var(--admin-btn-color);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-display), serif;
+  transition: opacity 0.2s ease;
+}
+.admin-btn-primary:hover { opacity: 0.88; }
+
+/* ══════════════════════════════════════════
+   THEME TOGGLE BUTTON
+══════════════════════════════════════════ */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(212,175,55,0.3);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: rgba(212,175,55,0.85);
+}
+.theme-toggle:hover {
+  background: rgba(212,175,55,0.1);
+  border-color: rgba(212,175,55,0.5);
+}
+
+.light-theme .theme-toggle {
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #555555;
+}
+
+.light-theme .theme-toggle:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+/* ══════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.25); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(212,175,55,0.45); }
